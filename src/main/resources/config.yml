@@ -1,0 +1,229 @@
+# ╔═══════════════════════════════════════════╗
+# ║         ChungusPlayers Config             ║
+# ╚═══════════════════════════════════════════╝
+#
+# Supports MiniMessage formatting & MiniPlaceholders
+# Time values are in seconds unless noted otherwise
+#
+# Placeholders:
+#   <rfp_fakeplayer_count>          - Number of fake players online
+#   <rfp_player_count_no_fakeplayers> - Real player count (excludes fakes)
+#   <internal_player_name>          - The fake player's name
+#   <internal_rel_1_player_name>    - 1st player in a relational action
+#   <internal_rel_2_player_name>    - 2nd player in a relational action
+
+# Don't touch this
+config-version: 6
+
+# ─── General Settings ─────────────────────────────────────────────────────────
+
+# Maximum fake players allowed online at once
+max-fake-players: 60
+
+# Render distance for fake player clients (lower = less server load)
+render-distance: 1
+
+# Spawn location for fake players (set in-game with /cpl setspawn)
+spawn-location: null
+
+# Custom connection address for fake players
+# null = localhost with your server's port
+join-ip: null
+join-port: null
+
+# ─── Fake Player Behavior ─────────────────────────────────────────────────────
+
+# Makes fake players take no damage (they still get knocked back)
+invulnerable: false
+
+# Disables entity collision with fake players
+no-collision: false
+
+# Disables gravity for fake players (they float in place)
+no-gravity: false
+
+# Gives fake players permanent invisibility effect
+invisibility-effect: false
+
+# Hides fake players from tab list and world (experimental)
+hide: false
+
+# ─── Command Blocking ─────────────────────────────────────────────────────────
+# Prevents players from running commands that target fake players
+# Players with 'chungusplayers.interaction' permission bypass this
+
+block-interaction:
+  enable: true
+  message: "<red>That player is on <yellow>DND</yellow> (Do Not Disturb)!"
+
+# ─── Auto Join / Quit ─────────────────────────────────────────────────────────
+# Controls when fake players automatically join and leave
+
+auto-join:
+  enable: true
+  # Seconds to wait after server start before first fake player joins
+  startup-delay: 3
+  # Random delay range (seconds) between each fake player joining
+  delay:
+    min: 60
+    max: 120
+
+auto-quit:
+  enable: true
+  # Random delay range (seconds) before a fake player leaves after joining
+  delay:
+    min: 360
+    max: 1800
+
+# ─── Welcome Messages ─────────────────────────────────────────────────────────
+# Fake players greet real players when they join
+
+welcome:
+  enable: true
+  # Percent chance a fake player will welcome someone (0-100)
+  chance: 50
+  # Cooldown (seconds) before the same fake player can welcome again
+  frequency: 30
+  # Max fake players that can welcome at the same time
+  max-welcomers: 10
+  # Seconds between multiple welcomers greeting the same player
+  period: 3
+  # Random delay (seconds) before the welcome message is sent
+  delay:
+    min: 1
+    max: 3
+  # Messages for players joining for the first time
+  first-join-messages:
+    - "Welcome!"
+    - "Welcome <internal_rel_2_player_name>!"
+    - "What's up <internal_rel_2_player_name>!"
+    - "<internal_rel_2_player_name>!"
+    - "Finally, the one and only <internal_rel_2_player_name>!"
+    - "yooo <internal_rel_2_player_name>"
+    - "lets gooo"
+    - "new player!!"
+    - "hey <internal_rel_2_player_name> welcome to the server"
+    - "welcome welcome"
+    - "hi <internal_rel_2_player_name>!"
+    - "ayy welcome"
+    - "o/ welcome <internal_rel_2_player_name>"
+    - "hiii"
+    - "welcome to the best server ever <internal_rel_2_player_name>"
+  # Messages for players who have joined before
+  rejoin-messages:
+    - "WB"
+    - "Welcome back <internal_rel_2_player_name>!"
+    - "Hey, <internal_rel_2_player_name>!"
+    - "Whats up <internal_rel_2_player_name>!"
+    - "<internal_rel_2_player_name>!"
+    - "Hello <internal_rel_2_player_name>!"
+    - "WB <internal_rel_2_player_name>!"
+    - "wb!"
+    - "ayyy <internal_rel_2_player_name> is back"
+    - "hey hey"
+    - "o/"
+    - "sup <internal_rel_2_player_name>"
+    - "yoo wb"
+    - "there he is"
+    - "missed u <internal_rel_2_player_name>"
+    - "heyy"
+
+# ─── Chat Messages ───────────────────────────────────────────────────────────
+# Fake players send random chat messages while online.
+# Messages are 50/50 between the list below and auto-generated unique messages.
+# The generator creates 1000+ unique Minecraft-themed combinations.
+# Messages never repeat within the last 50 sent — no duplicates.
+
+chatting:
+  enable: true
+  # Max fake players that can be chatting at the same time
+  max-chatters: 10
+  # Cooldown (seconds) after a fake player chats before another can
+  period: 3
+  # Random delay (seconds) before a fake player sends their first message
+  first-delay:
+    min: 10
+    max: 80
+  # Random delay (seconds) between each message from the same fake player
+  delay:
+    min: 80
+    max: 180
+  # Custom messages (mixed with auto-generated ones)
+  # Use <internal_player_name> for the fake player's name
+  messages:
+    - "Hello there"
+    - "G'day everybody, I am <internal_player_name>"
+    - "Anyone wanna talk?"
+    - "anyone wanna play together?"
+    - "this server is so good"
+    - "what are you guys up to"
+    - "just finished my house"
+    - "anyone got diamonds to trade?"
+    - "brb"
+    - "back"
+    - "lol"
+    - "gg"
+    - "nice"
+    - "where is everyone"
+    - "im so lost rn"
+    - "does anyone have food"
+    - "i just died lmao"
+    - "creeper blew up my stuff"
+    - "how do i get to spawn"
+    - "this is chill"
+    - "anyone near spawn?"
+    - "i need iron so bad"
+    - "just found diamonds lets go"
+    - "whos base is this"
+    - "can someone help me"
+    - "im building something cool"
+    - "whats the best enchantment for a sword"
+    - "anyone wanna go to the nether"
+    - "i hate phantoms"
+    - "how long has this server been up"
+    - "lag?"
+    - "nvm"
+    - "oh wait"
+    - "yo"
+    - "haha"
+    - "rip"
+    - "anyone have a spare pickaxe"
+    - "this cave is huge"
+    - "i keep getting lost"
+    - "finally found my way back"
+    - "afk for a sec"
+    - "ok im back"
+    - "what time does the server reset"
+    - "is pvp on?"
+    - "nice build"
+    - "ty"
+    - "np"
+  # First message after joining (null = use normal messages)
+  first-messages: null
+
+# ─── Commands on Events ───────────────────────────────────────────────────────
+# Run commands when fake players join, respawn, or quit
+# Use null to disable. List commands without the leading /
+
+join-commands:
+  as-console: null
+  as-fake-player: null
+
+respawn-commands:
+  as-console: null
+  as-fake-player: null
+
+quit-commands:
+  as-console: null
+  as-fake-player: null
+
+# ─── Vault Integration ────────────────────────────────────────────────────────
+# Assign permission groups to fake players (requires Vault plugin)
+
+vault-integration:
+  enable: false
+  # Groups to assign to fake players
+  groups:
+    - "default"
+  # Extra permissions to give fake players (null = none)
+  permissions: null

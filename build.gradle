@@ -1,0 +1,94 @@
+plugins {
+    id 'java'
+    id 'net.minecrell.plugin-yml.paper' version '0.6.0'
+    id 'com.gradleup.shadow' version '9.0.0-beta12'
+}
+
+version = '1.0.0'
+
+java {
+    toolchain.languageVersion.set(JavaLanguageVersion.of(21))
+}
+
+repositories {
+    mavenLocal()
+    mavenCentral()
+    maven {
+        url 'https://repo.papermc.io/repository/maven-public/'
+    }
+    maven {
+        url 'https://jitpack.io'
+    }
+    maven {
+        url 'https://repo.opencollab.dev/maven-releases/'
+    }
+    maven {
+        url 'https://repo.opencollab.dev/maven-snapshots/'
+    }
+}
+
+dependencies {
+    compileOnly 'io.papermc.paper:paper-api:1.21.6-R0.1-SNAPSHOT'
+
+    /* Compile time libs */
+    compileOnly 'org.jetbrains:annotations:24.1.0'
+    compileOnly 'org.projectlombok:lombok:1.18.34'
+    annotationProcessor 'org.projectlombok:lombok:1.18.34'
+
+    /* Compile time plugin dependencies */
+    compileOnly 'io.github.miniplaceholders:miniplaceholders-api:3.0.1'
+    compileOnly('com.github.MilkBowl:VaultAPI:1.7') {
+        exclude group: 'org.bukkit', module: 'bukkit'
+    }
+    implementation 'me.marlester:MCBotLib:1.3.0'
+
+    /* Paper libs */
+    paperLibrary 'com.github.Revxrsal.Lamp:common:3.3.4'
+    paperLibrary 'com.github.Revxrsal.Lamp:bukkit:3.3.4'
+    paperLibrary 'dev.dejvokep:boosted-yaml:1.3.7'
+    paperLibrary 'dev.dejvokep:boosted-yaml-spigot:1.5'
+    implementation 'com.google.inject:guice:7.0.0'
+    implementation 'com.google.inject.extensions:guice-assistedinject:7.0.0'
+    paperLibrary 'org.javassist:javassist:3.30.2-GA'
+    paperLibrary 'net.bytebuddy:byte-buddy-agent:1.14.18'
+}
+
+paper {
+    loader = 'me.korb.chungusplayers.ChungusPlayersLoader'
+    generateLibrariesJson = true
+
+    name = project.name
+    version = project.version
+    main = 'me.korb.chungusplayers.ChungusPlayers'
+    apiVersion = '1.21'
+    authors = ['korb']
+    description = 'Simulates next-level fake players on a minecraft server.'
+    website = 'https://github.com/Kirbydoodoo/ChungusPlayers'
+    serverDependencies {
+        'MiniPlaceholders' {
+            load = 'BEFORE'
+            required = false
+        }
+        'Vault' {
+            load = 'BEFORE'
+            required = false
+        }
+    }
+}
+
+tasks {
+    jar {
+        from 'LICENSE'
+    }
+    shadowJar {
+        archiveClassifier.set('')
+        from 'LICENSE'
+
+        // Exclude libraries already provided by Paper at runtime
+        exclude 'com/google/gson/**'
+        exclude 'com/google/errorprone/**'
+        exclude 'io/netty/**'
+        exclude 'org/slf4j/**'
+        exclude 'javax/annotation/**'
+    }
+}
